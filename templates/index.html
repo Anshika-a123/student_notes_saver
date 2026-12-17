@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Notes Saver</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            padding: 30px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        input, textarea {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        button {
+            background: #1f4e78;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+        }
+        .note {
+            background: #f0f4f8;
+            padding: 12px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Student Notes Saver</h1>
+
+    <form method="POST">
+        <input name="title" placeholder="Note Title" required>
+        <input name="subject" placeholder="Subject" required>
+        <textarea name="content" placeholder="Write your notes..." required></textarea>
+        <button type="submit">Save Note</button>
+    </form>
+
+    <h2>My Saved Notes</h2>
+
+    {% for note in notes %}
+    <div class="note">
+        <h3>{{ note[1] }}</h3>
+        <p>Subject: {{ note[2] }}</p>
+        <p>{{ note[3] }}</p>
+        <small>{{ note[4] }}</small>
+        <br>
+        <a href="/delete/{{ note[0] }}">Delete</a>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>
